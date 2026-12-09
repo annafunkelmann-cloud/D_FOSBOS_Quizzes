@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz 1: Sprache im Text finden</title>
+<style>
+:root{--acc:#B8502A;--acc2:#F2DDC8;--bg:#FBF0E3;--txt:#4B2E20;--mut:#7A6A5E;--ok:#2F7D4F;--okbg:#E4F3EA;--no:#B3261E;--nobg:#FBE6E4}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt);background:#fff;line-height:1.5;font-size:17px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+header.top{border-bottom:3px solid var(--acc);padding:6px 0 10px;margin-bottom:14px;display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:13px}
+header.top b{color:var(--acc)}
+h1{font-size:26px;margin:6px 0 8px;line-height:1.2}
+h2{font-size:19px;color:var(--acc);margin:18px 0 6px}
+p{margin:8px 0}
+.card{background:var(--bg);border:1px solid var(--acc2);border-radius:12px;padding:14px 16px;margin:12px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:18px;font-weight:600;padding:14px 16px;margin:14px 0 0;cursor:pointer}
+.btn.sec{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+.prog{height:10px;background:var(--acc2);border-radius:6px;overflow:hidden;margin:4px 0 6px}
+.prog i{display:block;height:100%;background:var(--acc);width:0}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}
+.block{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;font-size:13px;border-radius:8px;padding:2px 10px;margin:10px 0 2px}
+.q{font-size:19px;font-weight:600;margin:8px 0}
+blockquote{margin:10px 0;padding:10px 14px;border-left:5px solid var(--acc);background:var(--bg);border-radius:0 10px 10px 0;font-style:italic}
+blockquote small{display:block;font-style:normal;color:var(--mut);margin-top:4px;font-size:14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--acc2);border-radius:12px;padding:12px 14px;margin:9px 0;font-size:17px;color:var(--txt);cursor:pointer;line-height:1.4}
+.opt:active{background:var(--bg)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.no{background:var(--nobg);border:1px solid var(--no)}
+.fb b.h{display:block;margin-bottom:4px}
+textarea{width:100%;min-height:130px;font:inherit;font-size:16px;border:2px solid var(--acc2);border-radius:12px;padding:10px;color:var(--txt)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.muster{background:var(--bg);border:1px dashed var(--acc);border-radius:12px;padding:12px 14px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{border:1px solid var(--acc2);padding:7px 9px;text-align:left}
+th{background:var(--acc2)}
+.score{font-size:34px;font-weight:800;color:var(--acc);margin:4px 0}
+.small{font-size:14px;color:var(--mut)}
+.hide{display:none}
+@media print{.btn{display:none}}
+</style></head><body><div class="wrap">
+<header class="top"><span>Deutsch 11 › Interpretation › Sprache</span><b>FOS/BOS Bamberg</b></header>
+<div id="app"></div>
+</div>
+<script>
+const CFG={"title": "Quiz 1: Sprache im Text finden", "intro": "Hier lernen Sie, sprachliche Gestaltung von Verhalten und Gedanken zu unterscheiden. Drei Teile, etwa 15 Minuten.", "howto": ["<b>Tipp:</b> Formulieren Sie die Stelle im Kopf neutral um. Bleibt der Inhalt gleich, aber die Wirkung ändert sich, steckt Gestaltung darin.", "Tippen Sie eine Antwort: Sie sehen sofort, ob sie stimmt."], "minutes": 15, "blocks": [{"name": "A  Welche Brille?", "items": [{"q": "Zu welcher Analysebrille gehört der <u>unterstrichene</u> Teil?", "options": ["Verhalten: Was die Figur tut", "Gedanken und Einstellungen: Was die Figur denkt oder meint", "Sprachliche Gestaltung: Wie etwas formuliert ist (Wortwahl, Satzbau, Bilder, Sprachebene)"], "correct": 0, "expl": "<b>Verhalten</b>: Oscar lehnt mit einer Geste ab. Das ist Handeln, keine besondere Formulierung.", "ctx": "Ich <u>winkte ab</u>.<small>Z. 51–52, „Pi mal Daumen“</small>"}, {"q": "Zu welcher Analysebrille gehört der <u>unterstrichene</u> Teil?", "options": ["Verhalten: Was die Figur tut", "Gedanken und Einstellungen: Was die Figur denkt oder meint", "Sprachliche Gestaltung: Wie etwas formuliert ist (Wortwahl, Satzbau, Bilder, Sprachebene)"], "correct": 2, "expl": "<b>Sprachliche Gestaltung</b>: „Ach du Schreck“ ist ein umgangssprachlicher Ausruf. Er klingt gesprochen und sagt etwas über Monis Art zu reden.", "ctx": "<u>„Ach du Schreck.</u> Was machst du dann schon hier?“<small>Z. 40, „Pi mal Daumen“</small>"}, {"q": "Zu welcher Analysebrille gehört der <u>unterstrichene</u> Teil?", "options": ["Verhalten: Was die Figur tut", "Gedanken und Einstellungen: Was die Figur denkt oder meint", "Sprachliche Gestaltung: Wie etwas formuliert ist (Wortwahl, Satzbau, Bilder, Sprachebene)"], "correct": 1, "expl": "<b>Gedanken und Einstellungen</b>: Der Satz sagt, was Oscar meint und für richtig hält. Er ist schlicht formuliert, die Meinung ist das Wichtige.", "ctx": "<u>Ich war der Meinung, dass nur Menschen, die es mit der Mathematik ernst meinten, dieses Fach studieren durften.</u><small>Z. 19–20, „Pi mal Daumen“</small>"}, {"q": "Zu welcher Analysebrille gehört der <u>unterstrichene</u> Teil?", "options": ["Verhalten: Was die Figur tut", "Gedanken und Einstellungen: Was die Figur denkt oder meint", "Sprachliche Gestaltung: Wie etwas formuliert ist (Wortwahl, Satzbau, Bilder, Sprachebene)"], "correct": 0, "expl": "<b>Verhalten</b>: Es wird nur gesagt, was Moni tut. Die Formulierung ist neutral.", "ctx": "<u>Moni leckte den Milchschaum vom Löffel.</u><small>Z. 55, „Pi mal Daumen“</small>"}, {"q": "Zu welcher Analysebrille gehört der <u>unterstrichene</u> Teil?", "options": ["Verhalten: Was die Figur tut", "Gedanken und Einstellungen: Was die Figur denkt oder meint", "Sprachliche Gestaltung: Wie etwas formuliert ist (Wortwahl, Satzbau, Bilder, Sprachebene)"], "correct": 2, "expl": "<b>Sprachliche Gestaltung</b>: „Alarmbereitschaft“ ist ein Wort aus dem Bereich Gefahr und Notfall. Hier steht es als Bild für Oscars Unruhe (Metapher).", "ctx": "Monis wiederholter Redebedarf versetzte mich daher in <u>Alarmbereitschaft</u>.<small>Z. 33, „Pi mal Daumen“</small>"}, {"q": "Zu welcher Analysebrille gehört der <u>unterstrichene</u> Teil?", "options": ["Verhalten: Was die Figur tut", "Gedanken und Einstellungen: Was die Figur denkt oder meint", "Sprachliche Gestaltung: Wie etwas formuliert ist (Wortwahl, Satzbau, Bilder, Sprachebene)"], "correct": 1, "expl": "<b>Gedanken und Einstellungen</b>: Es zeigt Oscars Ziel und sein Selbstbild. Der Satz ist schlicht, entscheidend ist der Inhalt.", "ctx": "<u>Ich war schließlich nicht hierhergekommen, um Freundschaften zu schließen.</u><small>Z. 56–57, „Pi mal Daumen“</small>"}, {"q": "Zu welcher Analysebrille gehört der <u>unterstrichene</u> Teil?", "options": ["Verhalten: Was die Figur tut", "Gedanken und Einstellungen: Was die Figur denkt oder meint", "Sprachliche Gestaltung: Wie etwas formuliert ist (Wortwahl, Satzbau, Bilder, Sprachebene)"], "correct": 2, "expl": "<b>Sprachliche Gestaltung</b>: „Erstkontakt“ ist ein nüchternes Fachwort, wo man „Begrüßung“ sagen könnte. Die Wortwahl wirkt distanziert und gehört zu Oscars Art, Menschen zu betrachten.", "ctx": "Ich war es nicht gewohnt, dass fremde Menschen nach dem <u>Erstkontakt</u> weiter mit mir sprachen.<small>Z. 31, „Pi mal Daumen“</small>"}, {"q": "Zu welcher Analysebrille gehört der <u>unterstrichene</u> Teil?", "options": ["Verhalten: Was die Figur tut", "Gedanken und Einstellungen: Was die Figur denkt oder meint", "Sprachliche Gestaltung: Wie etwas formuliert ist (Wortwahl, Satzbau, Bilder, Sprachebene)"], "correct": 0, "expl": "<b>Verhalten</b>: Oscar bietet etwas an und handelt. Die Formulierung ist sachlich, hier steckt keine besondere Gestaltung.", "ctx": "Vor lauter Verblüffung <u>bot ich Moni an, ihr die Mensa, die Bib und das elektronische Campus-System zu zeigen</u>.<small>Z. 45–46, „Pi mal Daumen“</small>"}, {"q": "Zu welcher Analysebrille gehört der <u>unterstrichene</u> Teil?", "options": ["Verhalten: Was die Figur tut", "Gedanken und Einstellungen: Was die Figur denkt oder meint", "Sprachliche Gestaltung: Wie etwas formuliert ist (Wortwahl, Satzbau, Bilder, Sprachebene)"], "correct": 1, "expl": "<b>Gedanken und Einstellungen</b>: Das ist Oscars Einschätzung. Er stellt sie als Tatsache dar, aber sie ist seine Meinung.", "ctx": "<u>Es war klar, dass niemand etwas mit ihr zu tun haben wollte.</u><small>Z. 69–70, „Pi mal Daumen“</small>"}, {"q": "Zu welcher Analysebrille gehört der <u>unterstrichene</u> Teil?", "options": ["Verhalten: Was die Figur tut", "Gedanken und Einstellungen: Was die Figur denkt oder meint", "Sprachliche Gestaltung: Wie etwas formuliert ist (Wortwahl, Satzbau, Bilder, Sprachebene)"], "correct": 2, "expl": "<b>Sprachliche Gestaltung</b>: „flüstern“ und „durchdringend“ widersprechen sich. Dieser Widerspruch in einer Wendung zeigt, wie auffällig Moni den Raum betritt.", "ctx": "„Tschuldigung“, <u>flüsterte Moni durchdringend</u> und raschelte mit ihrer Tüte den Gang entlang.<small>Z. 5, „Pi mal Daumen“</small>"}]}, {"name": "B  Dieselbe Stelle, zwei Brillen", "items": [{"q": "Welche Aussage über die Stelle gehört zur Brille <b>Sprache</b>?", "options": ["Oscar nennt seine Eindrücke „Bilanz“, ein Wort aus der Buchhaltung.", "Oscar glaubt, dass an der Uni nur unnormale Leute unterwegs sind.", "Oscar setzt sich nach dem Gang durch die Mensa neben Moni.", "Oscar ist enttäuscht, weil er sich mehr vom Studium erhofft hatte."], "correct": 0, "expl": "Nur eine Aussage beschreibt <b>ein Wort und seine Herkunft</b>. Die anderen sagen, was Oscar denkt oder tut.", "ctx": "Ich setzte mich neben sie, ernüchtert von der <u>Bilanz</u>: Ich hatte hier bislang keinen einzigen normalen Menschen kennengelernt.<small>Z. 53–54, „Pi mal Daumen“</small>", "lead": "Dieselbe Stelle kann man mit verschiedenen Brillen ansehen. Nur eine Aussage unten beschreibt die <b>Formulierung</b>."}, {"q": "Welche Aussage über die Stelle gehört zur Brille <b>Sprache</b>?", "options": ["„abschätzen“ klingt nüchtern und macht Menschen zu Dingen, die man prüft.", "Oscar glaubt, dass man am Aussehen erkennt, wer durchhält.", "Oscar schaut sich im Hörsaal um und mustert die Leute.", "Oscar hält sich selbst für einen, der sicher durchhalten wird."], "correct": 0, "expl": "Nur eine Aussage beschreibt die <b>Wortwahl</b>. Die anderen geben wieder, was Oscar tut oder denkt.", "ctx": "Ich ließ den Blick über die Köpfe schweifen, um aufgrund des Erscheinungsbildes <u>abzuschätzen</u>, wer wie lange durchhalten würde.<small>Z. 14–15, „Pi mal Daumen“</small>", "lead": "Dieselbe Stelle kann man mit verschiedenen Brillen ansehen. Nur eine Aussage unten beschreibt die <b>Formulierung</b>."}, {"q": "Welche Aussage über die Stelle gehört zur Brille <b>Sprache</b>?", "options": ["Moni trägt Oscars Nummer in ihr Telefon ein und braucht lange dafür.", "Oscar findet, dass Moni mit dem Smartphone nicht gut umgehen kann.", "„Herumfuchteln“ ist ein spöttisch klingendes Wort für Monis Tippen.", "Oscar wundert sich, dass Moni seine Nummer unbedingt haben will."], "correct": 2, "expl": "Nur eine Aussage beschreibt die <b>Wortwahl</b>: „Herumfuchteln“ klingt spöttisch. Die anderen erzählen, was geschieht oder was Oscar denkt.", "ctx": "Nach minutenlangem <u>Herumfuchteln</u> hatte auch sie mich ihrem Adressbuch hinzugefügt.<small>Z. 77–78, „Pi mal Daumen“</small>", "lead": "Dieselbe Stelle kann man mit verschiedenen Brillen ansehen. Nur eine Aussage unten beschreibt die <b>Formulierung</b>."}, {"q": "Welche Aussage über die Stelle gehört zur Brille <b>Sprache</b>?", "options": ["Oscar buchstabiert seinen vollen Namen für Moni.", "Oscar will Moni mit seinem Adelstitel beeindrucken.", "Oscar ist stolz auf seine Herkunft und seinen Namen.", "Der lange Name mit „Graf von“ klingt feierlich und gehoben."], "correct": 3, "expl": "Nur eine Aussage beschreibt die <b>Wirkung der Formulierung</b>: Der Name klingt feierlich und gehoben. Die anderen erzählen, was Oscar tut, will oder fühlt.", "ctx": "„Oscar“, sagte ich […] „Und weiter?“ „<u>Oscar Maria Wilhelm Graf von Ebersdorff.</u>“ Ich buchstabierte.<small>Z. 78–80, „Pi mal Daumen“</small>", "lead": "Dieselbe Stelle kann man mit verschiedenen Brillen ansehen. Nur eine Aussage unten beschreibt die <b>Formulierung</b>."}]}, {"name": "C  Gestaltung oder nicht?", "items": [{"q": "Welche Version enthält sprachliche Gestaltung?", "options": ["Version A", "Version B", "Beide enthalten sprachliche Gestaltung", "Keine der beiden enthält sprachliche Gestaltung"], "correct": 0, "expl": "<b>Version A</b>: Die Reihung „klein, schnell und unleserlich“ malt Oscars Bild von Mathematikern genau aus. Version B sagt nur, dass sie anders schrieben.", "ctx": "<b>A:</b> Niemand würde es in diesem Tempo durchhalten. Mathematiker schrieben klein, schnell und unleserlich. (Z. 24–25)<br><b>B:</b> Niemand würde es in diesem Tempo durchhalten. Mathematiker schrieben anders.", "lead": "Beide Versionen sagen fast dasselbe. Vergleichen Sie die Wirkung."}, {"q": "Welche Version enthält sprachliche Gestaltung?", "options": ["Version A", "Version B", "Beide enthalten sprachliche Gestaltung", "Keine der beiden enthält sprachliche Gestaltung"], "correct": 2, "expl": "<b>Beide</b>: A ist ein Bild mit „wie“ (Vergleich), B ein Bild ohne „wie“ („eiskalt“ für ein Lächeln, Metapher). Gestaltung erkennt man daran, dass etwas anders gesagt wird als in der Alltagsbedeutung.", "ctx": "<b>A:</b> Er lächelte wie ein Bösewicht aus einem James-Bond-Film. (vgl. Z. 67)<br><b>B:</b> Sein Lächeln war eiskalt.", "lead": "Beide Versionen sagen fast dasselbe. Vergleichen Sie die Wirkung."}, {"q": "Welche Version enthält sprachliche Gestaltung?", "options": ["Version A", "Version B", "Beide enthalten sprachliche Gestaltung", "Keine der beiden enthält sprachliche Gestaltung"], "correct": 3, "expl": "<b>Keine</b>: Beide Sätze erzählen schlicht, was geschieht. Es gibt kein Bild, keine Wertung und keine auffällige Satzform. Ein konkreter Gegenstand wie die Tasche ist noch keine sprachliche Gestaltung.", "ctx": "<b>A:</b> Moni saß neben mir, nachdem sie ihre Ikea-Tasche in den Gang gestellt hatte. (Z. 20–21)<br><b>B:</b> Moni stellte ihre Ikea-Tasche in den Gang und setzte sich neben mich.", "lead": "Beide Versionen sagen fast dasselbe. Vergleichen Sie die Wirkung."}]}], "count": 17};
+const app=document.getElementById('app');
+const esc=s=>String(s);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let items=[],pos=0,answers={},practice=false;
+function flat(){const out=[];CFG.blocks.forEach((b,bi)=>b.items.forEach((it,ii)=>out.push(Object.assign({},it,{block:bi,id:bi+'_'+ii}))));return out;}
+function start(){items=flat();pos=0;answers={};practice=false;showQ();}
+function home(){
+ app.innerHTML=`<h1>${CFG.title}</h1><p>${CFG.intro}</p>
+ <div class="card"><b>So geht’s</b><ol style="margin:6px 0 0;padding-left:20px">${CFG.howto.map(h=>'<li>'+h+'</li>').join('')}</ol></div>
+ <p class="small">Es werden keine Daten gespeichert oder versendet. ${CFG.count} Aufgaben, ca. ${CFG.minutes} Minuten.</p>
+ <button class="btn" id="go">Quiz starten</button>`;
+ document.getElementById('go').onclick=start;window.scrollTo(0,0);}
+function head(){const total=items.length;return `<div class="meta"><span>Aufgabe ${pos+1} von ${total}</span><span>Richtig: ${Object.values(answers).filter(a=>a.ok===true).length}</span></div><div class="prog"><i style="width:${(pos/total*100).toFixed(0)}%"></i></div>`;}
+function showQ(){
+ const it=items[pos];window.scrollTo(0,0);
+ if(it.type==='selfcheck'){return showSelf(it);}
+ const idx=shuffle(it.options.map((_,i)=>i));
+ let h=head()+`<span class="block">${CFG.blocks[it.block].name}</span>`;
+ if(it.lead)h+=`<p>${it.lead}</p>`;
+ if(it.ctx)h+=`<blockquote>${it.ctx}</blockquote>`;
+ h+=`<div class="q">${it.q}</div><div id="opts">`;
+ idx.forEach(i=>{h+=`<button class="opt" data-i="${i}">${it.options[i]}</button>`;});
+ h+=`</div><div id="fb"></div>`;
+ app.innerHTML=h;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(it,+b.dataset.i));}
+function answer(it,i){
+ if(answers[it.id]&&answers[it.id].done)return;
+ const ok=i===it.correct;answers[it.id]={ok:ok,done:true,chosen:i};
+ document.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.i;b.disabled=true;if(k===it.correct)b.classList.add('ok');else if(k===i)b.classList.add('no');else b.classList.add('dim');});
+ const fb=document.getElementById('fb');
+ fb.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b class="h">${ok?'Richtig!':'Nicht ganz.'}</b>${it.expl}</div><button class="btn" id="nx">${pos+1<items.length?'Weiter':'Ergebnis anzeigen'}</button>`;
+ document.getElementById('nx').onclick=next;document.getElementById('nx').scrollIntoView({behavior:'smooth',block:'center'});}
+function showSelf(it){
+ let h=head()+`<span class="block">${CFG.blocks[it.block].name}</span>`;
+ if(it.lead)h+=`<p>${it.lead}</p>`;
+ if(it.ctx)h+=`<blockquote>${it.ctx}</blockquote>`;
+ h+=`<div class="q">${it.q}</div><textarea id="ta" placeholder="Schreiben Sie hier. Der Text wird nicht gespeichert. Sie können ihn auch auf Ihr Notizblatt schreiben."></textarea>`;
+ h+=`<button class="btn sec" id="mu">Mustererläuterung anzeigen</button><div id="box"></div>`;
+ app.innerHTML=h;
+ document.getElementById('mu').onclick=()=>{
+  document.getElementById('mu').classList.add('hide');
+  let b=`<div class="muster"><b>Mustererläuterung</b><p>${it.muster}</p></div><p><b>Vergleichen Sie ehrlich und haken Sie ab:</b></p>`;
+  it.checks.forEach((c,k)=>{b+=`<label class="chk"><input type="checkbox" class="ck" data-k="${k}"><span>${c}</span></label>`;});
+  b+=`<button class="btn" id="nx">${pos+1<items.length?'Weiter':'Ergebnis anzeigen'}</button>`;
+  document.getElementById('box').innerHTML=b;
+  document.getElementById('nx').onclick=()=>{const n=document.querySelectorAll('.ck:checked').length;answers[it.id]={ok:null,done:true,self:n,of:it.checks.length};next();};
+  document.getElementById('nx').scrollIntoView({behavior:'smooth',block:'center'});};}
+function next(){pos++;if(pos<items.length)showQ();else result();}
+function result(){
+ window.scrollTo(0,0);
+ const d=new Date();const ds=d.toLocaleDateString('de-DE')+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';
+ const scored=items.filter(i=>i.type!=='selfcheck');
+ const okN=scored.filter(i=>answers[i.id]&&answers[i.id].ok).length;
+ let rows='';
+ CFG.blocks.forEach((b,bi)=>{
+  const its=items.filter(i=>i.block===bi);if(!its.length)return;
+  const sc=its.filter(i=>i.type!=='selfcheck');
+  if(sc.length){const o=sc.filter(i=>answers[i.id]&&answers[i.id].ok).length;rows+=`<tr><td>${b.name}</td><td>${o} von ${sc.length}</td></tr>`;}
+  its.filter(i=>i.type==='selfcheck').forEach(i=>{const a=answers[i.id];rows+=`<tr><td>${b.name} (Selbstcheck)</td><td>${a?a.self+' von '+a.of+' Kriterien':'–'}</td></tr>`;});
+ });
+ const wrong=scored.filter(i=>!(answers[i.id]&&answers[i.id].ok));
+ const pct=scored.length?Math.round(okN/scored.length*100):0;
+ let h=`<h1>Ergebnis</h1><div class="card"><b>${CFG.title}</b><div class="score">${okN} von ${scored.length} richtig (${pct} %)</div><div class="small">${ds}</div></div>
+ <table><tr><th>Block</th><th>Ergebnis</th></tr>${rows}</table>
+ <p class="small">Für einen Nachweis: Screenshot oder Foto dieser Seite.</p>`;
+ if(wrong.length)h+=`<button class="btn" id="pr">Fehler nochmal üben (${wrong.length})</button>`;
+ h+=`<button class="btn sec" id="rs">Quiz neu starten</button>`;
+ app.innerHTML=h;
+ if(wrong.length)document.getElementById('pr').onclick=()=>{items=wrong.slice();pos=0;answers={};practice=true;showQ();};
+ document.getElementById('rs').onclick=start;}
+home();
+</script></body></html>

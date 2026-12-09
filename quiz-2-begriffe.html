@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz 2: Wichtige Mittel der sprachlichen Gestaltung</title>
+<style>
+:root{--acc:#B8502A;--acc2:#F2DDC8;--bg:#FBF0E3;--txt:#4B2E20;--mut:#7A6A5E;--ok:#2F7D4F;--okbg:#E4F3EA;--no:#B3261E;--nobg:#FBE6E4}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt);background:#fff;line-height:1.5;font-size:17px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+header.top{border-bottom:3px solid var(--acc);padding:6px 0 10px;margin-bottom:14px;display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:13px}
+header.top b{color:var(--acc)}
+h1{font-size:26px;margin:6px 0 8px;line-height:1.2}
+h2{font-size:19px;color:var(--acc);margin:18px 0 6px}
+p{margin:8px 0}
+.card{background:var(--bg);border:1px solid var(--acc2);border-radius:12px;padding:14px 16px;margin:12px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:18px;font-weight:600;padding:14px 16px;margin:14px 0 0;cursor:pointer}
+.btn.sec{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+.prog{height:10px;background:var(--acc2);border-radius:6px;overflow:hidden;margin:4px 0 6px}
+.prog i{display:block;height:100%;background:var(--acc);width:0}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}
+.block{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;font-size:13px;border-radius:8px;padding:2px 10px;margin:10px 0 2px}
+.q{font-size:19px;font-weight:600;margin:8px 0}
+blockquote{margin:10px 0;padding:10px 14px;border-left:5px solid var(--acc);background:var(--bg);border-radius:0 10px 10px 0;font-style:italic}
+blockquote small{display:block;font-style:normal;color:var(--mut);margin-top:4px;font-size:14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--acc2);border-radius:12px;padding:12px 14px;margin:9px 0;font-size:17px;color:var(--txt);cursor:pointer;line-height:1.4}
+.opt:active{background:var(--bg)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.no{background:var(--nobg);border:1px solid var(--no)}
+.fb b.h{display:block;margin-bottom:4px}
+textarea{width:100%;min-height:130px;font:inherit;font-size:16px;border:2px solid var(--acc2);border-radius:12px;padding:10px;color:var(--txt)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.muster{background:var(--bg);border:1px dashed var(--acc);border-radius:12px;padding:12px 14px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{border:1px solid var(--acc2);padding:7px 9px;text-align:left}
+th{background:var(--acc2)}
+.score{font-size:34px;font-weight:800;color:var(--acc);margin:4px 0}
+.small{font-size:14px;color:var(--mut)}
+.hide{display:none}
+@media print{.btn{display:none}}
+</style></head><body><div class="wrap">
+<header class="top"><span>Deutsch 11 › Interpretation › Sprache</span><b>FOS/BOS Bamberg</b></header>
+<div id="app"></div>
+</div>
+<script>
+const CFG={"title": "Quiz 2: Wichtige Mittel der sprachlichen Gestaltung", "intro": "Vier Teile, etwa 18 Minuten: Zuerst die wichtigsten Mittel, dann im Text von Oscar und Moni.", "howto": ["Tippen Sie eine Antwort: Sie sehen sofort, ob sie stimmt.", "Fachwörter müssen Sie nicht auswendig lernen."], "minutes": 18, "blocks": [{"name": "A  Die wichtigsten Mittel kennenlernen", "items": [{"q": "Ein Wort wird in übertragener Bedeutung gebraucht, ohne dass „wie“ dabeisteht („Seine Worte waren Messer“). Wie heißt das?", "options": ["Metapher", "Vergleich", "Symbol", "Personifikation"], "correct": 0, "expl": "Das ist eine <b>Metapher</b>, ein sprachliches Bild ohne „wie“. Die Wörter sind Messer, das heißt, sie verletzen."}, {"q": "Ein wichtiges sprachliches Mittel ist der Vergleich. Was versteht man darunter?", "options": ["Zwei Dinge werden mit „wie“ oder „als ob“ zueinander in Beziehung gesetzt, damit man sich etwas besser vorstellen kann.", "Ein Wort wird in einer anderen Bedeutung benutzt, ohne dass ein „wie“ dabeisteht.", "Etwas wird absichtlich größer oder schlimmer dargestellt, als es ist.", "Ein Gegenstand steht für eine größere Bedeutung, zum Beispiel für ein Gefühl."], "correct": 0, "expl": "Ein <b>Vergleich</b> verbindet zwei Bereiche mit „wie“ („schnell wie der Wind“) und macht etwas anschaulich. Ohne „wie“ wäre es eine Metapher."}, {"q": "Ein Gegenstand oder ein Tier steht für eine größere Bedeutung (eine Taube für Frieden, ein Herz für Liebe). Wie heißt das?", "options": ["Symbol", "Metapher", "Vergleich", "Wiederholung"], "correct": 0, "expl": "Das ist ein <b>Symbol</b>. Die Sache ist da, aber sie bedeutet mehr als sich selbst. Hier gilt: Was könnte die Sache bedeuten?"}, {"q": "Dinge oder Tiere handeln oder fühlen wie Menschen („Der Wind flüsterte“). Wie heißt das?", "options": ["Personifikation (Vermenschlichung)", "Metapher", "Symbol", "Vergleich"], "correct": 0, "expl": "Das ist eine <b>Personifikation</b>: Etwas Unbelebtes wird vermenschlicht. Das macht Bilder lebendig."}, {"q": "Ein wichtiges sprachliches Mittel ist die Übertreibung (Hyperbel). Was versteht man darunter?", "options": ["Etwas wird bewusst viel größer, stärker oder schlimmer dargestellt, als es in Wirklichkeit ist („Ich warte schon eine Ewigkeit“).", "Etwas wird bewusst viel kleiner und harmloser dargestellt, als es in Wirklichkeit ist.", "Ein Wort kehrt mehrfach wieder, um etwas zu betonen.", "Zwei Dinge werden mit „wie“ verglichen."], "correct": 0, "expl": "Eine <b>Übertreibung</b> (Hyperbel) verstärkt einen Eindruck oder zeigt eine Haltung. Niemand wartet wirklich eine Ewigkeit. Das Gegenteil, die Untertreibung, macht etwas kleiner."}, {"q": "Ein Wort oder eine Wendung kehrt mehrfach wieder („Nie, nie, nie wieder!“). Wie heißt das?", "options": ["Wiederholung", "Metapher", "Personifikation", "Symbol"], "correct": 0, "expl": "Das ist eine <b>Wiederholung</b>. Sie betont etwas, steigert oder erzeugt einen Rhythmus."}, {"q": "Die Wörter „Zuhause“ und „Unterkunft“ meinen fast dasselbe. Bei „Zuhause“ denkt man aber an Wärme und Geborgenheit, bei „Unterkunft“ nur an ein Dach über dem Kopf. Wie heißt dieser Unterschied?", "options": ["wertende Wortwahl (Konnotation)", "Übertreibung (Hyperbel)", "Wiederholung", "Symbol"], "correct": 0, "expl": "Das ist <b>wertende Wortwahl</b> (Konnotation). Jedes Wort hat eine Grundbedeutung und oft noch eine <b>Nebenbedeutung</b>, die ein Gefühl oder eine Wertung mitbringt. Der Autor wählt ein Wort mit Absicht aus: „Kind“ klingt liebevoll, „Gör“ abwertend, „Haus“ neutral, „Bude“ locker."}, {"q": "Dasselbe kann man auf verschiedene Weise sagen: „Ich bitte um Nachsicht“, „Entschuldigung“ oder „Sorry“. Wie heißt dieser Unterschied?", "options": ["Sprachebene", "Satzbau", "Symbol", "Wiederholung"], "correct": 0, "expl": "Das ist die <b>Sprachebene</b>. Es gibt zum Beispiel <b>gehobene Sprache</b>, <b>Standardsprache</b>, <b>Umgangssprache</b>, <b>Dialekt</b>, <b>Jugendsprache</b> und <b>Fachsprache</b>. Die Wahl zeigt, woher jemand kommt, wie nah er jemandem ist und wie er sich geben will."}, {"q": "Welcher Satzbau heißt Parataxe? Tipp: „para“ heißt „neben“, „hypo“ heißt „unter“.", "options": ["Satz 1: Hauptsätze stehen gleichrangig nebeneinander.", "Satz 2: Nebensätze hängen unter einem Hauptsatz."], "correct": 0, "expl": "<b>Parataxe</b>: „para“ = neben, wie bei „parallel“. Die Sätze stehen nebeneinander, meist kurz, das wirkt knapp, sachlich oder hart. <b>Hypotaxe</b>: „hypo“ = unter, wie bei „Unterzucker“ (Hypoglykämie). Die Nebensätze sind dem Hauptsatz untergeordnet, das wirkt eher nachdenklich oder erklärend.", "ctx": "<b>Satz 1:</b> Ich wurde rot. Ich nickte. Ich ging.<br><b>Satz 2:</b> Weil ich rot wurde, nickte ich, obwohl ich eigentlich gehen wollte."}]}, {"name": "B  In anderen Texten erkennen", "items": [{"q": "Welches Mittel steckt in diesem Satz?", "options": ["Metapher", "Vergleich", "Symbol", "Wiederholung"], "correct": 0, "expl": "Das ist eine <b>Metapher</b>: Die Angst ist kein Dieb, sie wird im Bild als einer gezeigt. Es steht kein „wie“ da.", "ctx": "„Die Angst ist ein Dieb in der Nacht.“"}, {"q": "Welches Mittel steckt in diesem Satz?", "options": ["Vergleich", "Metapher", "Symbol", "Personifikation (Vermenschlichung)"], "correct": 0, "expl": "Das ist ein <b>Vergleich</b>, erkennbar am Wort „wie“.", "ctx": "„Sie weinte wie ein Schlosshund.“"}, {"q": "Welches Mittel steckt in diesem Satz?", "options": ["Symbol", "Metapher", "Vergleich", "Übertreibung (Hyperbel)"], "correct": 0, "expl": "Der Ring ist ein <b>Symbol</b> für Treue und Verbundenheit. Er ist ein ganz realer Gegenstand, bedeutet aber mehr: Er zeigt, dass er sie nicht vergessen will.", "ctx": "„Zum Abschied schenkte sie ihm einen Ring, den er nie wieder abnahm.“"}, {"q": "Welches Mittel steckt in diesem Satz?", "options": ["Personifikation (Vermenschlichung)", "Vergleich", "Wiederholung", "Übertreibung (Hyperbel)"], "correct": 0, "expl": "Das ist eine <b>Personifikation</b>: Die Stadt kann nicht schlafen und der Regen kann nicht klopfen, das tun nur Menschen.", "ctx": "„Die Stadt schlief noch, nur der Regen klopfte an die Fenster.“"}, {"q": "Welches Mittel steckt in diesem Satz?", "options": ["Wiederholung", "Symbol", "Vergleich", "Personifikation (Vermenschlichung)"], "correct": 0, "expl": "Das ist eine <b>Wiederholung</b>: „immer wieder“ steht dreimal. Das betont, wie sich alles ständig gleich wiederholt.", "ctx": "„Immer wieder fuhr er zum Bahnhof, immer wieder wartete er, immer wieder kam niemand.“"}, {"q": "Welches Mittel steckt in diesem Satz?", "options": ["Übertreibung (Hyperbel)", "Metapher", "Symbol", "Wiederholung"], "correct": 0, "expl": "Das ist eine <b>Übertreibung</b>. Niemand sagt es wirklich tausendmal, es soll den Ärger zeigen.", "ctx": "„Ich habe dir das tausendmal gesagt!“"}]}, {"name": "C  Im Text von Oscar und Moni", "items": [{"q": "Welches Mittel steckt in der unterstrichenen Wendung?", "options": ["Metapher", "Vergleich", "Symbol", "Wiederholung"], "correct": 0, "expl": "Das ist eine <b>Metapher</b>: Mathematik wird ein Mannschaftssport genannt, ohne „wie“. Gemeint ist: Man braucht ein Team.", "ctx": "Mister Brown hatte mir gesagt, dass <u>Mathematik ein Mannschaftssport</u> sei.<small>Z. 59–60, „Pi mal Daumen“</small>"}, {"q": "Welches Mittel steckt in der unterstrichenen Wendung?", "options": ["Personifikation (Vermenschlichung)", "Vergleich", "Wiederholung", "Übertreibung (Hyperbel)"], "correct": 0, "expl": "Die Tür <b>quietscht „jämmerlich“</b> und „zieht Aufmerksamkeit auf sich“. Das sind menschliche Eigenschaften, also eine Personifikation.", "ctx": "Moni stand in der Tür, <u>die jämmerlich gequietscht und dadurch alle Aufmerksamkeit auf sich gezogen hatte</u>.<small>Z. 3–4, „Pi mal Daumen“</small>"}, {"q": "Welches Mittel steckt in der unterstrichenen Wendung?", "options": ["Vergleich", "Metapher", "Symbol", "Personifikation (Vermenschlichung)"], "correct": 0, "expl": "Es ist ein <b>Vergleich</b>: Das Wort „wie“ verbindet Monis Blick mit einer Mischung aus Gefühlen.", "ctx": "In Monis grünen Augen lag etwas, <u>das wie eine Mischung aus Trauer und Mitgefühl aussah</u>.<small>Z. 43–44, „Pi mal Daumen“</small>"}, {"q": "Welches Mittel steckt in der unterstrichenen Wendung?", "options": ["Übertreibung (Hyperbel)", "Wiederholung", "Symbol", "Vergleich"], "correct": 0, "expl": "Es ist eine <b>Übertreibung</b>: Oscar behauptet, seine erste Reaktion sei so „erschöpfend“, dass niemand mehr etwas will. Das klingt komisch und überheblich.", "ctx": "Schon meine erste Reaktion war für mein Gegenüber meist <u>so erschöpfend, dass kein weiterer Bedarf bestand</u>.<small>Z. 32–33, „Pi mal Daumen“</small>"}, {"q": "Welches Mittel steckt in der unterstrichenen Wendung?", "options": ["Wiederholung", "Metapher", "Symbol", "Personifikation (Vermenschlichung)"], "correct": 0, "expl": "Das ist eine <b>Wiederholung</b>: Drei Sätze beginnen mit „Nach“. Das zeigt einen Ablauf, der unausweichlich wirkt und sich steigert.", "ctx": "<u>Nach</u> der ersten Woche geht jeder Zweite von Ihnen. <u>Nach</u> vierzehn Tagen bleibt ein Fünftel übrig. <u>Nach</u> der ersten Klausur weinen Sie alle bis auf zwei, drei Leute …<small>Z. 11–13, „Pi mal Daumen“</small>"}, {"q": "Wie ist der Satzbau der beiden Sätze aus dem Text?", "options": ["kurze Hauptsätze nebeneinander (Parataxe)", "langer Satz mit Nebensätzen (Hypotaxe)"], "correct": 0, "expl": "Zwei <b>kurze Hauptsätze</b> ohne Nebensatz (Parataxe). Im Vergleich zum langen Satz fällt auf, wie knapp und endgültig der zweite wirkt.", "ctx": "Ich wurde rot und nickte. Ich gab ihr nicht die geringste Chance.<small>Z. 7–8, „Pi mal Daumen“</small><small>Zum Vergleich, in einen langen Satz umgeschrieben: „Weil ich rot wurde, nickte ich nur und gab ihr, ohne sie zu kennen, nicht die geringste Chance.“</small>"}, {"q": "Welche Sprachebene spricht Moni hier?", "options": ["Umgangssprache", "gehobene Sprache", "Fachsprache", "Dialekt"], "correct": 0, "expl": "<b>Umgangssprache</b>: „Ich fass es nicht“ und „einfach so“ sind alltäglich und locker. Das passt zu Monis zugewandter Art.", "ctx": "„Ich fass es nicht.“ Moni leckte den Milchschaum vom Löffel. „Ich trinke einfach so Cappuccino in der Uni-Mensa. Wie klingt das?“<small>Z. 55–56, „Pi mal Daumen“</small>"}]}, {"name": "D  Wirkung deuten", "items": [{"q": "Welche Wirkung hat das Wort „abschütteln“?", "options": ["Moni erscheint als etwas Lästiges, das man abwirft. Oscar sieht in ihr keine Person.", "Moni erscheint als gefährlich. Oscar muss sich vor ihr schützen.", "Moni erscheint als schwach. Oscar will ihr helfen, wieder Halt zu finden.", "Das Wort zeigt Oscars Eile. Er hat einen Termin und darf nicht zu spät kommen."], "correct": 0, "expl": "„Abschütteln“ sagt man von Dingen, die an einem hängen, etwa einem lästigen Tier. Das Wort macht Moni zu etwas Störendem und <b>nimmt ihr das Menschliche</b>. Das passt zu Oscars Überheblichkeit.", "ctx": "Ich musste sie ganz schnell <u>abschütteln</u>.<small>Z. 33–34, „Pi mal Daumen“</small>"}, {"q": "Welche Wirkung hat die Übertreibung?", "options": ["Oscar tut so, als sei Monis Studium ein riesiger Schaden. Das klingt überzogen und überheblich.", "Oscar sorgt sich ernsthaft um das Geld der Allgemeinheit.", "Oscar macht einen Scherz, um Moni aufzuheitern.", "Oscar zeigt, dass er Moni mittlerweile sympathisch findet."], "correct": 0, "expl": "Niemand verschwendet durch ein einzelnes Studium wirklich Steuergelder in großem Stil. Die <b>Übertreibung</b> zeigt, wie hart Oscar urteilt, und sie klingt dabei fast komisch.", "ctx": "Was für eine <u>Verschwendung von Steuergeldern</u>, dachte ich, als ich sie zu einem Automaten führte.<small>Z. 47–48, „Pi mal Daumen“</small>"}, {"q": "Welche Wirkung hat das Wort „bereitwillig“?", "options": ["Moni steht ohne Zögern und ohne Scham zu ihren Schwächen. Das wundert Oscar.", "Moni wird gezwungen, ihre Schwächen zuzugeben.", "Moni stellt sich mit Absicht dümmer, um Oscar zu täuschen.", "Oscar hält Moni für dumm und hört das gern bestätigt."], "correct": 0, "expl": "„Bereitwillig“ heißt: freiwillig und ohne Zögern. Das Wort zeigt, dass Moni <b>offen mit ihren Schwächen umgeht</b>, und dass Oscar das noch nie erlebt hat.", "ctx": "Ich hatte noch nie gehört, dass jemand sich <u>bereitwillig</u> als dumm bezeichnete.<small>Z. 45, „Pi mal Daumen“</small>"}]}], "count": 25};
+const app=document.getElementById('app');
+const esc=s=>String(s);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let items=[],pos=0,answers={},practice=false;
+function flat(){const out=[];CFG.blocks.forEach((b,bi)=>b.items.forEach((it,ii)=>out.push(Object.assign({},it,{block:bi,id:bi+'_'+ii}))));return out;}
+function start(){items=flat();pos=0;answers={};practice=false;showQ();}
+function home(){
+ app.innerHTML=`<h1>${CFG.title}</h1><p>${CFG.intro}</p>
+ <div class="card"><b>So geht’s</b><ol style="margin:6px 0 0;padding-left:20px">${CFG.howto.map(h=>'<li>'+h+'</li>').join('')}</ol></div>
+ <p class="small">Es werden keine Daten gespeichert oder versendet. ${CFG.count} Aufgaben, ca. ${CFG.minutes} Minuten.</p>
+ <button class="btn" id="go">Quiz starten</button>`;
+ document.getElementById('go').onclick=start;window.scrollTo(0,0);}
+function head(){const total=items.length;return `<div class="meta"><span>Aufgabe ${pos+1} von ${total}</span><span>Richtig: ${Object.values(answers).filter(a=>a.ok===true).length}</span></div><div class="prog"><i style="width:${(pos/total*100).toFixed(0)}%"></i></div>`;}
+function showQ(){
+ const it=items[pos];window.scrollTo(0,0);
+ if(it.type==='selfcheck'){return showSelf(it);}
+ const idx=shuffle(it.options.map((_,i)=>i));
+ let h=head()+`<span class="block">${CFG.blocks[it.block].name}</span>`;
+ if(it.lead)h+=`<p>${it.lead}</p>`;
+ if(it.ctx)h+=`<blockquote>${it.ctx}</blockquote>`;
+ h+=`<div class="q">${it.q}</div><div id="opts">`;
+ idx.forEach(i=>{h+=`<button class="opt" data-i="${i}">${it.options[i]}</button>`;});
+ h+=`</div><div id="fb"></div>`;
+ app.innerHTML=h;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(it,+b.dataset.i));}
+function answer(it,i){
+ if(answers[it.id]&&answers[it.id].done)return;
+ const ok=i===it.correct;answers[it.id]={ok:ok,done:true,chosen:i};
+ document.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.i;b.disabled=true;if(k===it.correct)b.classList.add('ok');else if(k===i)b.classList.add('no');else b.classList.add('dim');});
+ const fb=document.getElementById('fb');
+ fb.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b class="h">${ok?'Richtig!':'Nicht ganz.'}</b>${it.expl}</div><button class="btn" id="nx">${pos+1<items.length?'Weiter':'Ergebnis anzeigen'}</button>`;
+ document.getElementById('nx').onclick=next;document.getElementById('nx').scrollIntoView({behavior:'smooth',block:'center'});}
+function showSelf(it){
+ let h=head()+`<span class="block">${CFG.blocks[it.block].name}</span>`;
+ if(it.lead)h+=`<p>${it.lead}</p>`;
+ if(it.ctx)h+=`<blockquote>${it.ctx}</blockquote>`;
+ h+=`<div class="q">${it.q}</div><textarea id="ta" placeholder="Schreiben Sie hier. Der Text wird nicht gespeichert. Sie können ihn auch auf Ihr Notizblatt schreiben."></textarea>`;
+ h+=`<button class="btn sec" id="mu">Mustererläuterung anzeigen</button><div id="box"></div>`;
+ app.innerHTML=h;
+ document.getElementById('mu').onclick=()=>{
+  document.getElementById('mu').classList.add('hide');
+  let b=`<div class="muster"><b>Mustererläuterung</b><p>${it.muster}</p></div><p><b>Vergleichen Sie ehrlich und haken Sie ab:</b></p>`;
+  it.checks.forEach((c,k)=>{b+=`<label class="chk"><input type="checkbox" class="ck" data-k="${k}"><span>${c}</span></label>`;});
+  b+=`<button class="btn" id="nx">${pos+1<items.length?'Weiter':'Ergebnis anzeigen'}</button>`;
+  document.getElementById('box').innerHTML=b;
+  document.getElementById('nx').onclick=()=>{const n=document.querySelectorAll('.ck:checked').length;answers[it.id]={ok:null,done:true,self:n,of:it.checks.length};next();};
+  document.getElementById('nx').scrollIntoView({behavior:'smooth',block:'center'});};}
+function next(){pos++;if(pos<items.length)showQ();else result();}
+function result(){
+ window.scrollTo(0,0);
+ const d=new Date();const ds=d.toLocaleDateString('de-DE')+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';
+ const scored=items.filter(i=>i.type!=='selfcheck');
+ const okN=scored.filter(i=>answers[i.id]&&answers[i.id].ok).length;
+ let rows='';
+ CFG.blocks.forEach((b,bi)=>{
+  const its=items.filter(i=>i.block===bi);if(!its.length)return;
+  const sc=its.filter(i=>i.type!=='selfcheck');
+  if(sc.length){const o=sc.filter(i=>answers[i.id]&&answers[i.id].ok).length;rows+=`<tr><td>${b.name}</td><td>${o} von ${sc.length}</td></tr>`;}
+  its.filter(i=>i.type==='selfcheck').forEach(i=>{const a=answers[i.id];rows+=`<tr><td>${b.name} (Selbstcheck)</td><td>${a?a.self+' von '+a.of+' Kriterien':'–'}</td></tr>`;});
+ });
+ const wrong=scored.filter(i=>!(answers[i.id]&&answers[i.id].ok));
+ const pct=scored.length?Math.round(okN/scored.length*100):0;
+ let h=`<h1>Ergebnis</h1><div class="card"><b>${CFG.title}</b><div class="score">${okN} von ${scored.length} richtig (${pct} %)</div><div class="small">${ds}</div></div>
+ <table><tr><th>Block</th><th>Ergebnis</th></tr>${rows}</table>
+ <p class="small">Für einen Nachweis: Screenshot oder Foto dieser Seite.</p>`;
+ if(wrong.length)h+=`<button class="btn" id="pr">Fehler nochmal üben (${wrong.length})</button>`;
+ h+=`<button class="btn sec" id="rs">Quiz neu starten</button>`;
+ app.innerHTML=h;
+ if(wrong.length)document.getElementById('pr').onclick=()=>{items=wrong.slice();pos=0;answers={};practice=true;showQ();};
+ document.getElementById('rs').onclick=start;}
+home();
+</script></body></html>
