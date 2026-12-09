@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz 3: Vom Beleg zur Deutung und zum Argument</title>
+<style>
+:root{--acc:#B8502A;--acc2:#F2DDC8;--bg:#FBF0E3;--txt:#4B2E20;--mut:#7A6A5E;--ok:#2F7D4F;--okbg:#E4F3EA;--no:#B3261E;--nobg:#FBE6E4}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt);background:#fff;line-height:1.5;font-size:17px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+header.top{border-bottom:3px solid var(--acc);padding:6px 0 10px;margin-bottom:14px;display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:13px}
+header.top b{color:var(--acc)}
+h1{font-size:26px;margin:6px 0 8px;line-height:1.2}
+h2{font-size:19px;color:var(--acc);margin:18px 0 6px}
+p{margin:8px 0}
+.card{background:var(--bg);border:1px solid var(--acc2);border-radius:12px;padding:14px 16px;margin:12px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:18px;font-weight:600;padding:14px 16px;margin:14px 0 0;cursor:pointer}
+.btn.sec{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+.prog{height:10px;background:var(--acc2);border-radius:6px;overflow:hidden;margin:4px 0 6px}
+.prog i{display:block;height:100%;background:var(--acc);width:0}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}
+.block{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;font-size:13px;border-radius:8px;padding:2px 10px;margin:10px 0 2px}
+.q{font-size:19px;font-weight:600;margin:8px 0}
+blockquote{margin:10px 0;padding:10px 14px;border-left:5px solid var(--acc);background:var(--bg);border-radius:0 10px 10px 0;font-style:italic}
+blockquote small{display:block;font-style:normal;color:var(--mut);margin-top:4px;font-size:14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--acc2);border-radius:12px;padding:12px 14px;margin:9px 0;font-size:17px;color:var(--txt);cursor:pointer;line-height:1.4}
+.opt:active{background:var(--bg)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.no{background:var(--nobg);border:1px solid var(--no)}
+.fb b.h{display:block;margin-bottom:4px}
+textarea{width:100%;min-height:130px;font:inherit;font-size:16px;border:2px solid var(--acc2);border-radius:12px;padding:10px;color:var(--txt)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.muster{background:var(--bg);border:1px dashed var(--acc);border-radius:12px;padding:12px 14px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{border:1px solid var(--acc2);padding:7px 9px;text-align:left}
+th{background:var(--acc2)}
+.score{font-size:34px;font-weight:800;color:var(--acc);margin:4px 0}
+.small{font-size:14px;color:var(--mut)}
+.hide{display:none}
+@media print{.btn{display:none}}
+</style></head><body><div class="wrap">
+<header class="top"><span>Deutsch 11 › Interpretation › Sprache</span><b>FOS/BOS Bamberg</b></header>
+<div id="app"></div>
+</div>
+<script>
+const CFG={"title": "Quiz 3: Vom Beleg zur Deutung und zum Argument", "intro": "Sprachliche Gestaltung allein reicht nicht. Entscheidend ist, was sie über die Figur zeigt. Hier üben Sie, einen Beleg zu <b>erläutern</b> und ein Argument zur Sprache aufzubauen. Dazu nutzen Sie ein Blatt „Leitfragen und Formulierungshilfen“.", "howto": ["In Block A wählen Sie die beste Erläuterung. Achten Sie darauf, was sie von den anderen unterscheidet.", "In Block B schreiben Sie selbst. Danach vergleichen Sie mit einem Muster und haken ab, was Sie geschafft haben.", "In Block C prüfen Sie einzelne Bausteine eines Arguments.", "Am Ende schreiben Sie auf Papier ein eigenes Argument zur Sprache (Auftrag auf Ihrem Laufzettel)."], "minutes": 20, "blocks": [{"name": "A  Beste Erläuterung wählen", "items": [{"q": "Welche Erläuterung ist die beste?", "options": ["Das Wort „Kantinenfrau“ wertet Moni ab: Oscar stuft sie nach ihrem Äußeren ein und traut ihr nicht zu, dass sie an die Universität gehört. So stellt er sich über sie.", "Oscar sieht Moni zum ersten Mal und denkt, dass sie in der Kantine arbeitet.", "Das ist ein abwertendes Wort.", "Oscar ist ein überheblicher Mensch, das sieht man."], "correct": 0, "expl": "Die gute Erläuterung <b>deutet das Wort und führt zur Figur</b>. Die anderen erzählen nur nach, benennen nur das Mittel oder wiederholen die Hypothese, ohne zu erklären.", "ctx": "… hielt ich sie wahlweise für eine Sekretärin oder für eine <u>Kantinenfrau</u>, die sich verlaufen hatte.<small>Z. 1–2, „Pi mal Daumen“</small>", "lead": "Deutungshypothese: <b>Oscar ist überheblich.</b>"}, {"q": "Welche Erläuterung ist die beste?", "options": ["Der Vergleich stellt die älteren Studierenden als Betrüger dar, die sich in ein Fach einschleichen. Oscar hält sich selbst für den Ernsthaften und spricht den anderen das Recht auf das Studium ab.", "Oscar sagt, die älteren Studierenden kämen ihm wie Heiratsschwindler vor.", "Das ist ein Vergleich, weil „wie“ vorkommt.", "Der Vergleich zeigt, dass die älteren Studierenden tatsächlich Betrüger sind."], "correct": 0, "expl": "Die gute Erläuterung erklärt, <b>was das Bild über Oscar sagt</b>. Achtung: Das Bild zeigt Oscars Sicht, nicht, wie die Studierenden wirklich sind.", "ctx": "Sie kamen mir <u>wie Heiratsschwindler</u> vor.<small>Z. 19, „Pi mal Daumen“</small>", "lead": "Deutungshypothese: <b>Oscar ist überheblich.</b>"}, {"q": "Welche Erläuterung ist die beste?", "options": ["Der Vergleich zeigt, dass Moni die Karte für etwas Kostbares hält und sich offen darüber freut. Sie zeigt echte Begeisterung und wirkt dadurch unverstellt und herzlich.", "Moni trägt die Karte auf der Handfläche, bis sie am Kaffeeautomaten stehen.", "Das ist ein Vergleich mit einem Schmetterling.", "Der Vergleich zeigt, dass Moni Angst hat, die Karte zu verlieren."], "correct": 0, "expl": "Die gute Erläuterung <b>deutet das Bild und bleibt bei der Hypothese</b> (Warmherzigkeit). Die letzte Antwort deutet etwas, das nicht zur Hypothese passt und im Text nicht belegt ist.", "ctx": "Sie trug die Karte ehrfürchtig auf der Handfläche <u>wie einen Schmetterling</u>.<small>Z. 50, „Pi mal Daumen“</small>", "lead": "Deutungshypothese: <b>Moni ist warmherzig.</b>"}, {"q": "Welche Erläuterung ist die beste?", "options": ["Die Anrede „Kleiner“ klingt vertraut und liebevoll, wie von einer Erwachsenen zu einem Kind. Moni sucht damit Nähe zu Oscar, obwohl sie ihn kaum kennt, und tröstet ihn.", "Moni sagt zu Oscar „Kleiner“, nachdem sie seine Panik bemerkt hat.", "Das ist eine Anrede.", "„Kleiner“ zeigt, dass Moni Oscar für unterlegen hält und herabsetzen will."], "correct": 0, "expl": "Die gute Erläuterung <b>deutet die Anrede aus dem Zusammenhang</b>: Moni tröstet Oscar. Die letzte Antwort passt nicht dazu, denn Moni bietet Oscar im selben Satz Hilfe an.", "ctx": "„Mach dir nichts draus, <u>Kleiner</u>“, sagte Moni.<small>Z. 29, „Pi mal Daumen“</small>", "lead": "Deutungshypothese: <b>Moni ist warmherzig.</b>"}, {"q": "Welche Erläuterung ist die beste?", "options": ["Der kurze Satz klingt wie ein endgültiges Urteil: Oscar entscheidet sofort, dass Moni für ihn keine Rolle spielt. Er gibt ihr keine Möglichkeit, sich zu beweisen.", "Oscar wird rot, nickt und gibt Moni keine Chance.", "Hier steht ein kurzer Satz.", "Der kurze Satz zeigt, dass Oscar aufgeregt ist und nicht weiß, was er sagen soll."], "correct": 0, "expl": "Die gute Erläuterung <b>erklärt, was der kurze Satz bewirkt</b>. Die letzte Antwort deutet die Stelle falsch: Der Satz ist knapp und hart, nicht unsicher.", "ctx": "Ich wurde rot und nickte. <u>Ich gab ihr nicht die geringste Chance.</u><small>Z. 7–8, „Pi mal Daumen“</small>", "lead": "Deutungshypothese: <b>Oscar ist überheblich.</b>"}]}, {"name": "B  Selbst erläutern", "items": [{"type": "selfcheck", "lead": "Jetzt schreiben Sie selbst. Deutungshypothese: <b>Oscar ist überheblich.</b> Verwenden Sie das Wort „geschenkt“ und die Wendung „quasi umsonst“.", "ctx": "„Machen Sie sich keinen Kopf. Ich schreibe einfach nur Ihren Namen auf das Blatt, weil wir eine Zweiergruppe bilden müssen. Sie kriegen die benötigten Punkte <u>quasi umsonst von mir geschenkt</u>.“<small>Z. 72–73, „Pi mal Daumen“</small>", "q": "Schreiben Sie eine Erläuterung (2 bis 3 Sätze): Was bedeutet die Formulierung und was sagt sie über Oscar?", "muster": "Das Verb „geschenkt“ stellt Oscars Zusammenarbeit als großzügiges Geschenk dar. Er tut so, als sei er der Gebende und Moni nur die Empfängerin. Mit „quasi umsonst“ erklärt er ihren Beitrag außerdem für wertlos. So stellt er sich über sie.", "checks": ["Ich habe die entscheidende Wendung genannt oder aufgegriffen.", "Ich habe erklärt, was sie bedeutet, nicht nur nacherzählt.", "Ich habe erklärt, was sie über Oscar zeigt.", "Mein letzter Satz führt zur Behauptung zurück (Oscar stellt sich über Moni)."]}, {"type": "selfcheck", "lead": "Und nun zu Moni. Deutungshypothese: <b>Moni ist warmherzig.</b> Deuten Sie das Bild „runterziehen“.", "ctx": "Sie strich sich eine gelbblonde Locke aus dem Gesicht. „Ich will dich doch nicht <u>runterziehen</u>. Such dir lieber jemanden, der gut ist.“<small>Z. 70–71, „Pi mal Daumen“</small>", "q": "Schreiben Sie eine Erläuterung (2 bis 3 Sätze): Was bedeutet das Bild und was sagt es über Moni?", "muster": "Das Bild „runterziehen“ zeigt, dass Moni sich selbst als Last für Oscar sieht. Sie nimmt Rücksicht auf ihn und will ihn nicht benachteiligen, obwohl sie selbst auf Hilfe angewiesen ist. Dadurch wirkt sie fürsorglich und bescheiden.", "checks": ["Ich habe das Wort „runterziehen“ genannt oder aufgegriffen.", "Ich habe erklärt, was das Bild bedeutet.", "Ich habe erklärt, was es über Moni zeigt.", "Mein letzter Satz führt zur Behauptung zurück (Moni ist warmherzig)."]}]}, {"name": "C  Bausteine des Arguments", "items": [{"q": "Welche Behauptung zur Sprache ist richtig formuliert? (Hypothese: Oscar ist überheblich)", "options": ["Oscars Wortwahl zeigt, dass er andere abwertet.", "Oscar verwendet viele Vergleiche.", "Oscar sagt zu Moni, sie bekomme die Punkte „quasi umsonst von mir geschenkt“.", "Oscar ist ein Ich-Erzähler und erzählt in der Vergangenheit."], "correct": 0, "expl": "Eine Behauptung ist eine <b>Aussage über die Figur</b>, mit Oberbegriff und ohne Zitat. „Viele Vergleiche“ zählt nur ein Mittel auf, das Zitat ist ein Beleg, und der Ich-Erzähler ist eine Texteigenschaft."}, {"q": "Welche Begründung passt zur Behauptung „Oscars Wortwahl zeigt, dass er andere abwertet“?", "options": ["Denn Oscar beschreibt Menschen mit Wörtern, die sie herabsetzen, obwohl er sie kaum kennt. Wer so formuliert, urteilt über andere, ohne sie zu kennen.", "Dies zeigt sich an den Wörtern „Kantinenfrau“ und „Heiratsschwindler“.", "Oscar benutzt Metaphern und Vergleiche.", "Moni ist eine freundliche Frau, die Oscar hilft."], "correct": 0, "expl": "Die Begründung <b>erklärt den Zusammenhang</b>, bevor ein Zitat kommt. „Dies zeigt sich an“ nimmt den Beleg schon vorweg, die dritte Antwort nennt nur Mittel, und die vierte handelt von einer anderen Figur."}, {"q": "Welcher Satz baut den Beleg am besten ein?", "options": ["Deutlich wird dies, als Oscar sagt, die älteren Studierenden kämen ihm „wie Heiratsschwindler“ (Z. 19) vor.", "Deutlich wird dies: „Sie kamen mir wie Heiratsschwindler vor.“ (Z. 19)", "„Sie kamen mir wie Heiratsschwindler vor.“", "Deutlich wird dies, als Oscar die älteren Studierenden mit Heiratsschwindlern vergleicht."], "correct": 0, "expl": "Das Zitat steht <b>kurz im eigenen Satz</b>, mit Zeilenangabe. Die zweite Antwort hängt das Zitat nach einem Doppelpunkt an, die dritte ist kein eigener Satz, und der vierten fehlen Zitat und Zeile."}, {"q": "Sie schreiben ein Argument zur Sprache von Moni. Welche Behauptung kennzeichnet die Figur richtig?", "options": ["Monis Sprache zeigt, dass sie herzlich auf andere zugeht.", "Die Sprache zeigt, dass sie herzlich ist.", "Sie spricht sehr herzlich.", "Oscars Sprache zeigt, dass Moni herzlich ist."], "correct": 0, "expl": "Nennen Sie in der Behauptung <b>immer die Figur beim Namen</b> und sagen Sie, wessen Sprache gemeint ist. Das ist wichtig, weil Sie morgen Argumente zu Oscar und zu Moni schreiben."}]}], "count": 11};
+const app=document.getElementById('app');
+const esc=s=>String(s);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let items=[],pos=0,answers={},practice=false;
+function flat(){const out=[];CFG.blocks.forEach((b,bi)=>b.items.forEach((it,ii)=>out.push(Object.assign({},it,{block:bi,id:bi+'_'+ii}))));return out;}
+function start(){items=flat();pos=0;answers={};practice=false;showQ();}
+function home(){
+ app.innerHTML=`<h1>${CFG.title}</h1><p>${CFG.intro}</p>
+ <div class="card"><b>So geht’s</b><ol style="margin:6px 0 0;padding-left:20px">${CFG.howto.map(h=>'<li>'+h+'</li>').join('')}</ol></div>
+ <p class="small">Es werden keine Daten gespeichert oder versendet. ${CFG.count} Aufgaben, ca. ${CFG.minutes} Minuten.</p>
+ <button class="btn" id="go">Quiz starten</button>`;
+ document.getElementById('go').onclick=start;window.scrollTo(0,0);}
+function head(){const total=items.length;return `<div class="meta"><span>Aufgabe ${pos+1} von ${total}</span><span>Richtig: ${Object.values(answers).filter(a=>a.ok===true).length}</span></div><div class="prog"><i style="width:${(pos/total*100).toFixed(0)}%"></i></div>`;}
+function showQ(){
+ const it=items[pos];window.scrollTo(0,0);
+ if(it.type==='selfcheck'){return showSelf(it);}
+ const idx=shuffle(it.options.map((_,i)=>i));
+ let h=head()+`<span class="block">${CFG.blocks[it.block].name}</span>`;
+ if(it.lead)h+=`<p>${it.lead}</p>`;
+ if(it.ctx)h+=`<blockquote>${it.ctx}</blockquote>`;
+ h+=`<div class="q">${it.q}</div><div id="opts">`;
+ idx.forEach(i=>{h+=`<button class="opt" data-i="${i}">${it.options[i]}</button>`;});
+ h+=`</div><div id="fb"></div>`;
+ app.innerHTML=h;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(it,+b.dataset.i));}
+function answer(it,i){
+ if(answers[it.id]&&answers[it.id].done)return;
+ const ok=i===it.correct;answers[it.id]={ok:ok,done:true,chosen:i};
+ document.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.i;b.disabled=true;if(k===it.correct)b.classList.add('ok');else if(k===i)b.classList.add('no');else b.classList.add('dim');});
+ const fb=document.getElementById('fb');
+ fb.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b class="h">${ok?'Richtig!':'Nicht ganz.'}</b>${it.expl}</div><button class="btn" id="nx">${pos+1<items.length?'Weiter':'Ergebnis anzeigen'}</button>`;
+ document.getElementById('nx').onclick=next;document.getElementById('nx').scrollIntoView({behavior:'smooth',block:'center'});}
+function showSelf(it){
+ let h=head()+`<span class="block">${CFG.blocks[it.block].name}</span>`;
+ if(it.lead)h+=`<p>${it.lead}</p>`;
+ if(it.ctx)h+=`<blockquote>${it.ctx}</blockquote>`;
+ h+=`<div class="q">${it.q}</div><textarea id="ta" placeholder="Schreiben Sie hier. Der Text wird nicht gespeichert. Sie können ihn auch auf Ihr Notizblatt schreiben."></textarea>`;
+ h+=`<button class="btn sec" id="mu">Mustererläuterung anzeigen</button><div id="box"></div>`;
+ app.innerHTML=h;
+ document.getElementById('mu').onclick=()=>{
+  document.getElementById('mu').classList.add('hide');
+  let b=`<div class="muster"><b>Mustererläuterung</b><p>${it.muster}</p></div><p><b>Vergleichen Sie ehrlich und haken Sie ab:</b></p>`;
+  it.checks.forEach((c,k)=>{b+=`<label class="chk"><input type="checkbox" class="ck" data-k="${k}"><span>${c}</span></label>`;});
+  b+=`<button class="btn" id="nx">${pos+1<items.length?'Weiter':'Ergebnis anzeigen'}</button>`;
+  document.getElementById('box').innerHTML=b;
+  document.getElementById('nx').onclick=()=>{const n=document.querySelectorAll('.ck:checked').length;answers[it.id]={ok:null,done:true,self:n,of:it.checks.length};next();};
+  document.getElementById('nx').scrollIntoView({behavior:'smooth',block:'center'});};}
+function next(){pos++;if(pos<items.length)showQ();else result();}
+function result(){
+ window.scrollTo(0,0);
+ const d=new Date();const ds=d.toLocaleDateString('de-DE')+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';
+ const scored=items.filter(i=>i.type!=='selfcheck');
+ const okN=scored.filter(i=>answers[i.id]&&answers[i.id].ok).length;
+ let rows='';
+ CFG.blocks.forEach((b,bi)=>{
+  const its=items.filter(i=>i.block===bi);if(!its.length)return;
+  const sc=its.filter(i=>i.type!=='selfcheck');
+  if(sc.length){const o=sc.filter(i=>answers[i.id]&&answers[i.id].ok).length;rows+=`<tr><td>${b.name}</td><td>${o} von ${sc.length}</td></tr>`;}
+  its.filter(i=>i.type==='selfcheck').forEach(i=>{const a=answers[i.id];rows+=`<tr><td>${b.name} (Selbstcheck)</td><td>${a?a.self+' von '+a.of+' Kriterien':'–'}</td></tr>`;});
+ });
+ const wrong=scored.filter(i=>!(answers[i.id]&&answers[i.id].ok));
+ const pct=scored.length?Math.round(okN/scored.length*100):0;
+ let h=`<h1>Ergebnis</h1><div class="card"><b>${CFG.title}</b><div class="score">${okN} von ${scored.length} richtig (${pct} %)</div><div class="small">${ds}</div></div>
+ <table><tr><th>Block</th><th>Ergebnis</th></tr>${rows}</table>
+ <p class="small">Für einen Nachweis: Screenshot oder Foto dieser Seite.</p>`;
+ if(wrong.length)h+=`<button class="btn" id="pr">Fehler nochmal üben (${wrong.length})</button>`;
+ h+=`<button class="btn sec" id="rs">Quiz neu starten</button>`;
+ app.innerHTML=h;
+ if(wrong.length)document.getElementById('pr').onclick=()=>{items=wrong.slice();pos=0;answers={};practice=true;showQ();};
+ document.getElementById('rs').onclick=start;}
+home();
+</script></body></html>
